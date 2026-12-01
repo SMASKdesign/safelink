@@ -7,7 +7,7 @@ import { scan } from "./actions.ts";
 import Chara from "./Chara.tsx";
 import FamilyCheck from "./FamilyCheck.tsx";
 import { shouldAskFamily } from "@/lib/family.ts";
-import { useScreenshotReader } from "./useScreenshotReader.ts";
+import { imagesIn, MAX_SHOTS, useScreenshotReader } from "./useScreenshotReader.ts";
 import styles from "./checker.module.css";
 
 const levelLabel: Record<Level, string> = {
@@ -99,13 +99,18 @@ function Checks({ item, checking }: { item: ScanResult; checking: boolean }) {
 }
 
 // スクショから読んだときは、元の画像と見比べてもらう（読み取りで1文字ずれることがある）
-function ShotNote({ src }: { src: string }) {
+function ShotNote({ srcs, skipped }: { srcs: string[]; skipped: number }) {
   return (
     <figure className={styles.shot}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- 端末の中の画像（blob:）なので next/image は使えない */}
-      <img src={src} alt="読み取ったスクリーンショット" className={styles.shotImage} />
+      <div className={styles.shotImages} data-count={srcs.length}>
+        {srcs.map((src, index) => (
+          // eslint-disable-next-line @next/next/no-img-element -- 端末の中の画像（blob:）なので next/image は使えない
+          <img key={src} src={src} alt={srcs.length > 1 ? `読み取ったスクリーンショット ${index + 1}枚目` : "読み取ったスクリーンショット"} className={styles.shotImage} />
+        ))}
+      </div>
       <figcaption className={styles.shotNote}>
-        スクショから読み取った文字で調べました。読み取りで1文字違うこともあるので、とくにリンクが元の画面と同じか見比べてください。違っていたら、上の欄を直して「確認する」を押してください。
+        {srcs.length > 1 ? `スクショ${srcs.length}枚から読み取った文字をつなげて調べました。` : "スクショから読み取った文字で調べました。"}
+        {skipped > 0 ? `（一度に読めるのは${MAX_SHOTS}枚までなので、残りの${skipped}枚は読んでいません）` : ""}読み取りで1文字違うこともあるので、とくにリンクが元の画面と同じか見比べてください。違っていたら、上の欄を直して「確認する」を押してください。
       </figcaption>
     </figure>
   );
@@ -140,7 +145,7 @@ export default function Checker({ through }: { through: string }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const request = useRef(0);
   // スクショから読んだときの画像（結果の横に並べて、読み取り違いを見比べてもらう）
-  const [shot, setShot] = useState<string | null>(null);
+  const [shots, setShots] = useState<{ srcs: string[]; skipped: number } | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const run = (input: string) => {
@@ -175,23 +180,27 @@ export default function Checker({ through }: { through: string }) {
     });
   };
 
-  const reader = useScreenshotReader((ocrText, image) => {
-    setShot((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return image;
+  const clearShots = () =>
+    setShots((prev) => {
+      prev?.srcs.forEach((src) => URL.revokeObjectURL(src));
+      return null;
+    });
+
+  const reader = useScreenshotReader((ocrText, images, skipped) => {
+    setShots((prev) => {
+      prev?.srcs.forEach((src) => URL.revokeObjectURL(src));
+      return { srcs: images, skipped };
     });
     setText(ocrText);
     run(ocrText);
   });
 
-  const firstImage = (files: FileList | null | undefined) => [...(files ?? [])].find((file) => file.type.startsWith("image/"));
-
   // 画像を貼り付けたら読み取る（文字の貼り付けはそのまま）
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
-    const image = firstImage(event.clipboardData.files);
-    if (!image) return;
+    const images = imagesIn(event.clipboardData.files);
+    if (!images.length) return;
     event.preventDefault();
-    reader.read(image);
+    reader.read(images);
   };
 
   const onDragOver = (event: DragEvent<HTMLFormElement>) => {
@@ -202,10 +211,10 @@ export default function Checker({ through }: { through: string }) {
 
   const onDrop = (event: DragEvent<HTMLFormElement>) => {
     setDragging(false);
-    const image = firstImage(event.dataTransfer.files);
-    if (!image) return;
+    const images = imagesIn(event.dataTransfer.files);
+    if (!images.length) return;
     event.preventDefault();
-    reader.read(image);
+    reader.read(images);
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -272,17 +281,18 @@ export default function Checker({ through }: { through: string }) {
           />
           <div className={styles.actions}>
             <p id="target-hint" className={styles.hint}>
-              リンクは開かずに、文字だけを調べます。スクショは貼り付けやドロップでも読めます（画像はこの端末の中で読み、外へは送りません）。
+              リンクは開かずに、文字だけを調べます。スクショは何枚かまとめて選べます（5枚まで）。貼り付けやドロップでも読めます（画像はこの端末の中で読み、外へは送りません）。
             </p>
             <div className={styles.buttons}>
               <input
                 ref={fileRef}
                 type="file"
                 accept="image/*"
+                multiple
                 hidden
                 onChange={(event) => {
-                  const image = firstImage(event.target.files);
-                  if (image) reader.read(image);
+                  const images = imagesIn(event.target.files);
+                  if (images.length) reader.read(images);
                   event.target.value = "";
                 }}
               />
@@ -316,7 +326,7 @@ export default function Checker({ through }: { through: string }) {
                   title={item}
                   className={styles.chip}
                   onClick={() => {
-                    setShot(null);
+                    clearShots();
                     setText(item);
                     run(item);
                   }}
@@ -340,7 +350,7 @@ export default function Checker({ through }: { through: string }) {
         {result?.overall === "empty" ? (
           result.urgent.length > 0 ? (
             <section aria-label="判定結果" className={styles.results}>
-              {shot ? <ShotNote src={shot} /> : null}
+              {shots ? <ShotNote srcs={shots.srcs} skipped={shots.skipped} /> : null}
               <p className={styles.textOnly}>
                 リンクや差出人のアドレスはありませんでしたが、文面に<strong>急がせる言い回し（{result.urgent.join("・")}）</strong>があります。返信や電話をさせる詐欺の決まった型です。
               </p>
@@ -353,7 +363,7 @@ export default function Checker({ through }: { through: string }) {
 
         {result && result.overall !== "empty" && worst ? (
           <section aria-label="判定結果" className={styles.results}>
-            {shot ? <ShotNote src={shot} /> : null}
+            {shots ? <ShotNote srcs={shots.srcs} skipped={shots.skipped} /> : null}
             <div className={styles.hero} data-level={result.overall}>
               {/* 判定だけを、少し傾けた色の札に。SMASK のドラとシュンが札の縁からはみ出す */}
               <div className={styles.verdictCard}>

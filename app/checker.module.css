@@ -729,14 +729,39 @@ details[open] .otherReason::after {
   margin: 0 auto 8px;
   padding: 0 16px;
   display: grid;
-  grid-template-columns: clamp(84px, 14vw, 120px) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
 
+/* 何枚かあるときは、少し重ねて並べる */
+.shotImages {
+  display: flex;
+  max-inline-size: min(46vw, 320px);
+}
+
+.shotImages[data-count="1"] .shotImage {
+  inline-size: clamp(84px, 14vw, 120px);
+}
+
+.shotImages:not([data-count="1"]) .shotImage + .shotImage {
+  margin-inline-start: -18px;
+}
+
+.shotImages:not([data-count="1"]) .shotImage:nth-child(even) {
+  rotate: 3deg;
+}
+
+.shotImages:not([data-count="1"]) .shotImage:nth-child(odd) {
+  rotate: -2deg;
+}
+
 .shotImage {
   display: block;
-  inline-size: 100%;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  inline-size: clamp(64px, 10vw, 96px);
+  background: var(--field);
   block-size: auto;
   max-block-size: 220px;
   object-fit: cover;
