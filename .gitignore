@@ -6,3 +6,8 @@ next-env.d.ts
 # JPCERT/CC と Tranco から作る一覧（利用条件が未確認なので上げない。scripts/update-data.ts で作り直す）
 data/
 
+.vercel
+.vercel/
+# この PC 用の Vercel CLI の回避スクリプト
+tools/
+

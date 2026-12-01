@@ -11,6 +11,8 @@
 
 「怪しい点なし」は、確かめた項目で手口が見つからなかったという意味で、安全の保証ではありません。
 
+**使ってみる:** https://safelink-lac.vercel.app （検索には出さない設定です。貼った文面は判定に使うだけで保存しません）
+
 ## 動かし方
 
 ```sh
@@ -20,7 +22,7 @@ npm run build
 npm run start   # http://localhost:5552
 ```
 
-`data/`（JPCERT/CC の一覧と Tranco の上位ドメイン）は利用条件を確かめていないのでリポジトリに入れていません。上の `update-data.ts` で作ります。無くても動きますが、一覧との照合は「調べていない」になります。
+`data/`（JPCERT/CC の一覧と Tranco の上位ドメイン）は利用条件を確かめていないのでリポジトリに入れていません（公開サイトではサーバーの中で照合にだけ使い、ファイルとしては配っていません）。上の `update-data.ts` で作ります。無くても動きますが、一覧との照合は「調べていない」になります。
 
 - JPCERT/CC の一覧: `git clone --depth 1 https://github.com/JPCERTCC/phishurl-list`
 - Tranco: https://tranco-list.eu/top-1m.csv.zip を展開

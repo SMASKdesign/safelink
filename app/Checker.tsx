@@ -333,7 +333,7 @@ export default function Checker({ through }: { through: string }) {
       <div aria-live="polite">
         {failed ? (
           <p className={styles.error} role="alert">
-            確認できませんでした。通信が切れていないか確かめて、もう一度「確認する」を押してください。
+            確認できませんでした。通信が切れていないか確かめて、少し時間をおいてからもう一度「確認する」を押してください。
           </p>
         ) : null}
 
