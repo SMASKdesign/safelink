@@ -1,0 +1,27 @@
+{
+  "name": "safelink",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 5552",
+    "build": "next build",
+    "start": "next start -p 5552",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "measure": "node scripts/measure.ts",
+    "update:data": "node scripts/update-data.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "tldts": "7.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fdfdfb;
+  --text: #15171c;
+  --muted: #4a505c;
+  --faint: #6a7180;
+  --line: #d9dbe0;
+  --field: #ffffff;
+  --ink: #15171c;
+  --ink-text: #ffffff;
+  /* 判定の面の色（白い字が読める濃さ） */
+  --plane-danger: #b3261e;
+  --plane-warning: #8f5300;
+  --plane-unknown: #3b4657;
+  --plane-known: #1d6b40;
+  /* 小さな行での判定の字の色 */
+  --text-danger: #b3261e;
+  --text-warning: #8f5300;
+  --text-unknown: #4a505c;
+  --text-known: #1d6b40;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --text: #eceef2;
+    --muted: #b6bcc8;
+    --faint: #8f97a6;
+    --line: #2c313a;
+    --field: #171a20;
+    --ink: #eceef2;
+    --ink-text: #101216;
+    --plane-danger: #9c211a;
+    --plane-warning: #7a4700;
+    --plane-unknown: #2c3646;
+    --plane-known: #175a35;
+    --text-danger: #ff8a80;
+    --text-warning: #ffc46b;
+    --text-unknown: #b6bcc8;
+    --text-known: #7ddc9f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* 判定ごとの色。面・行・印で同じ色を使う */
+[data-level="danger"] {
+  --plane: var(--plane-danger);
+  --level: var(--text-danger);
+}
+[data-level="warning"] {
+  --plane: var(--plane-warning);
+  --level: var(--text-warning);
+}
+[data-level="unknown"],
+[data-level="info"] {
+  --plane: var(--plane-unknown);
+  --level: var(--text-unknown);
+}
+[data-level="known"] {
+  --plane: var(--plane-known);
+  --level: var(--text-known);
+}

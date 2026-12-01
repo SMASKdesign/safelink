@@ -1,0 +1,753 @@
+.page {
+  min-height: 100dvh;
+}
+
+.top {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 16px 32px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.headerChara {
+  flex: none;
+  width: clamp(72px, 14vw, 104px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  height: auto;
+  min-block-size: 5lh;
+  max-block-size: 14lh;
+  resize: vertical;
+  border: 2px solid var(--ink);
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 16px;
+  font-size: 16px;
+  background: var(--field);
+  outline-offset: 3px;
+}
+
+.field:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--plane-danger), transparent 55%);
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+  flex: 1 1 220px;
+}
+
+.submit {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-text);
+  padding: 13px 30px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--plane-danger);
+  color: #fff;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.submit:focus-visible,
+.chip:focus-visible,
+.otherSummary:focus-visible {
+  outline: 3px solid var(--plane-danger);
+  outline-offset: 3px;
+}
+
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 16px;
+}
+
+.historyLabel {
+  color: var(--faint);
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 12px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  color: var(--text);
+}
+
+.error,
+.empty {
+  max-width: 880px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.error {
+  color: var(--text-danger);
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* ── 結果: 判定だけを少し傾けた色の札に。犬は札の縁からはみ出す。理由は地の上に ── */
+
+.results {
+  margin-top: 8px;
+}
+
+.hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 104px) 16px 0;
+}
+
+.verdictCard {
+  position: relative;
+  background: var(--plane);
+  color: #fff;
+  padding: 28px clamp(20px, 4vw, 40px) 30px;
+  padding-right: clamp(110px, 24vw, 220px);
+  border-radius: 6px 28px 6px 28px;
+  rotate: -1.6deg;
+  margin-right: clamp(0px, 3vw, 24px);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.88;
+}
+
+.verdict {
+  margin: 6px 0 8px;
+  font-size: clamp(44px, 10vw, 84px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.verdictNote {
+  margin: 0;
+  max-width: 34em;
+  font-size: 15px;
+  opacity: 0.94;
+  text-wrap: pretty;
+}
+
+/* キャラは札の右上から外へはみ出し、札と逆に傾ける */
+.heroChara {
+  position: absolute;
+  right: clamp(-20px, -1.5vw, 0px);
+  top: clamp(-110px, -9vw, -56px);
+  width: clamp(120px, 23vw, 210px);
+  rotate: 4deg;
+  filter: drop-shadow(0 8px 0 color-mix(in oklab, var(--plane), transparent 75%));
+}
+
+.subject {
+  margin-top: 44px;
+}
+
+.subjectKind {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* ドメインを持ち主・飾り・末尾に分解して見せる */
+.domain {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 10px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Noto Sans Mono", monospace;
+  font-size: clamp(24px, 6.4vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.local {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.part {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.partText {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--line);
+}
+
+.part[data-tone="bad"] .partText {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--text-danger);
+}
+
+.part[data-tone="warn"] .partText {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--text-warning);
+}
+
+.part[data-tone="good"] .partText {
+  text-decoration-color: var(--text-known);
+}
+
+.partNote {
+  margin-top: 8px;
+  padding-right: 12px;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.part[data-tone="bad"] .partNote {
+  color: var(--text-danger);
+}
+
+.part[data-tone="warn"] .partNote {
+  color: var(--text-warning);
+}
+
+.part[data-tone="good"] .partNote {
+  color: var(--text-known);
+}
+
+.full {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+
+.reasons {
+  margin-top: 28px;
+  max-width: 44em;
+}
+
+.urgent {
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--text-warning);
+}
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: 1.2em 1fr;
+  gap: 6px;
+}
+
+.mark {
+  font-weight: 900;
+  text-align: center;
+  color: var(--level);
+}
+
+.findingTitle {
+  display: block;
+  font-size: 15px;
+}
+
+.findingDetail {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checking {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* ── ほかに見つけたもの: 小さな行で ── */
+
+.others {
+  max-width: 880px;
+  margin: 36px auto 0;
+  padding: 0 16px;
+}
+
+.othersTitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.otherList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.other + .other {
+  margin-top: 4px;
+}
+
+.otherSummary {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 10px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.otherSummary::-webkit-details-marker {
+  display: none;
+}
+
+.otherLevel {
+  color: var(--level);
+  font-weight: 800;
+}
+
+.otherName {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Noto Sans Mono", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.otherReason {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.otherReason::after {
+  content: " ▸";
+  color: var(--faint);
+}
+
+details[open] .otherReason::after {
+  content: " ▾";
+}
+
+.otherBody {
+  padding: 4px 0 18px 0;
+  margin-left: calc(9.5em + 16px);
+  color: var(--text);
+}
+
+.otherBody .domain {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.footer {
+  max-width: 880px;
+  margin: 40px auto 0;
+  padding: 0 16px 40px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.footer p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 560px) {
+  .verdictCard {
+    margin-top: 40px;
+    padding-top: 60px;
+    padding-right: 20px;
+  }
+
+  .heroChara {
+    top: -80px;
+    right: 4px;
+    width: 112px;
+  }
+
+  .otherSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .otherReason {
+    grid-column: 1;
+  }
+
+  .otherBody {
+    margin-left: 0;
+  }
+}
+
+/* ── 確かめたこと: 通ったものも含めて並べる ── */
+
+.checks {
+  margin-bottom: 24px;
+}
+
+.checksTitle {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.4em max-content minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+.check {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.checkMark {
+  font-weight: 900;
+  text-align: center;
+}
+
+.checkLabel {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.checkResult {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.check[data-state="ok"] .checkMark {
+  color: var(--text-known);
+}
+
+.check[data-state="warn"] .checkMark,
+.check[data-state="warn"] .checkResult {
+  color: var(--text-warning);
+}
+
+.check[data-state="ng"] .checkMark,
+.check[data-state="ng"] .checkResult {
+  color: var(--text-danger);
+}
+
+.check[data-state="unknown"] .checkMark,
+.check[data-state="unknown"] .checkResult {
+  color: var(--faint);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .checkList {
+    grid-template-columns: 1.4em minmax(0, 1fr);
+  }
+
+  .checkResult {
+    grid-column: 2;
+    margin-top: -6px;
+  }
+}
+
+/* ── ちょっと待って: 家族に確かめる ── */
+
+.textOnly {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+  font-size: 16px;
+}
+
+.textOnly strong {
+  color: var(--text-warning);
+}
+
+.family {
+  max-width: 880px;
+  margin: 44px auto 0;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: clamp(96px, 16vw, 150px) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.familyChara {
+  width: 100%;
+  rotate: -3deg;
+}
+
+.familyBody {
+  min-width: 0;
+}
+
+.familyTitle {
+  margin: 4px 0 8px;
+  font-size: clamp(24px, 4.4vw, 34px);
+  font-weight: 900;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.familyLead {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.stops {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-weight: 800;
+}
+
+.stops li::before {
+  content: "×";
+  margin-right: 6px;
+  color: var(--text-danger);
+}
+
+.messageLabel {
+  margin: 0 0 6px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.message {
+  margin: 0;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 18px 18px 18px 4px;
+  background: var(--field);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.familyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+
+.secondary {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  padding: 11px 24px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-block-size: 24px;
+}
+
+.secondary:hover {
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+.secondary:focus-visible {
+  outline: 3px solid var(--plane-danger);
+  outline-offset: 3px;
+}
+
+.copyStatus {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-known);
+}
+
+@media (max-width: 560px) {
+  .family {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .familyBody {
+    grid-column: 1 / -1;
+  }
+
+  .familyChara {
+    grid-row: 1;
+  }
+}
+
+.copyStatus[data-ok="false"] {
+  color: var(--text-warning);
+}
+
+/* ── スクショから読む ── */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-block-size: 1lh;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.readingBar {
+  inline-size: min(260px, 100%);
+  accent-color: var(--plane-danger);
+}
+
+.readingFailed {
+  color: var(--text-warning);
+  font-weight: 700;
+}
+
+.form[data-dragging="true"] .field {
+  outline: 3px dashed var(--plane-danger);
+  outline-offset: 4px;
+}
+
+.shot {
+  max-width: 880px;
+  margin: 0 auto 8px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: clamp(84px, 14vw, 120px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.shotImage {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 220px;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--ink);
+  border-radius: 12px 12px 12px 3px;
+}
+
+.shotNote {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-wrap: pretty;
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# JPCERT/CC と Tranco から作る一覧（利用条件が未確認なので上げない。scripts/update-data.ts で作り直す）
+data/
+
